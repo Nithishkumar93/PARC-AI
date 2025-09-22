@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="col-md-8 offset-md-2">
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Track Your Parcel</h2>
+            <form method="GET" action="{% url 'track_shipment' %}">
+                <div class="input-group mb-3">
+                    <input type="text" name="tracking_id" class="form-control" placeholder="Enter your Tracking ID" required>
+                    <button class="btn btn-outline-primary" type="submit">Track</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if shipment %}
+        <div class="card mt-4">
+            <div class="card-header">
+                Shipment Details
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Tracking ID: {{ shipment.tracking_id }}</h5>
+                <p class="card-text"><strong>Status:</strong> <span class="badge bg-info">{{ shipment.get_status_display }}</span></p>
+                <p class="card-text"><strong>Recipient:</strong> {{ shipment.recipient_name }}</p>
+                <p class="card-text"><strong>Destination:</strong> {{ shipment.recipient_address }}</p>
+            </div>
+        </div>
+    {% elif error_message %}
+        <div class="alert alert-danger mt-4">
+            {{ error_message }}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

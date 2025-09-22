@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* We remove the default padding from the main container for the hero image */
+    main.container {
+        max-width: 100%;
+        padding: 0;
+        margin-top: -1.5rem; /* Adjust to align with navbar */
+    }
+
+    .hero-header {
+        /* This creates the full-screen header effect */
+        height: 85vh;
+        width: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+
+        /* The background image */
+        background-image: url('https://images.unsplash.com/photo-1617042375876-a13e36732a04?q=80&w=2070&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-header::before {
+        /* This creates the dark overlay for better text readability */
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content {
+        position: relative; /* To appear above the dark overlay */
+        z-index: 2;
+    }
+
+    .moto-section {
+        padding: 4rem 1rem;
+    }
+</style>
+
+<div class="hero-header">
+    <div class="hero-content">
+                <h1 class="display-3 fw-bold">Welcome to PARC-AI</h1>
+        <p class="lead col-lg-8 mx-auto">Your one-stop solution for fast and reliable delivery services, powered by smart technology.</p>
+        <a href="{% url 'create_booking' %}" class="btn btn-primary btn-lg mt-3">Book a Shipment Now</a>
+    </div>
+</div>
+
+<div class="moto-section text-center">
+    <div class="container">
+        <h2 class="mb-4">OUR MOTO</h2>
+        <h3 class="fw-light">Smart Logistics, Seamless Delivery.</h3>
+        <div class="col-lg-8 mx-auto">
+            <p class="text-muted">
+                We leverage cutting-edge technology and artificial intelligence to redefine the standards of parcel delivery. Every package is handled with precision, tracked with unparalleled accuracy, and delivered with the speed and reliability you deserve.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background-image: url('https://images.unsplash.com/photo-1605711223235-915995180436?q=80&w=1932&auto=format&fit=crop') !important;
+        background-size: cover !important;
+        background-attachment: fixed !important;
+        background-position: center !important;
+    }
+
+    .dashboard-card {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 2rem 3rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 1000px;
+        /* This margin adds space at the top and centers the card */
+        margin: 3rem auto;
+    }
+    
+    main.container {
+        /* This removes the default padding so our card can be centered properly */
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .dashboard-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #ecf0f1;
+    }
+</style>
+
+<div class="dashboard-card">
+    <h2 class="dashboard-title">My Shipments</h2>
+    
+    {% if shipments %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Tracking ID</th>
+                        <th scope="col">Recipient</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Date Booked</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for shipment in shipments %}
+                    <tr>
+                        <td><strong>{{ shipment.tracking_id }}</strong></td>
+                        <td>{{ shipment.recipient_name }}</td>
+                        <td>
+                            {% if shipment.status == 'DELIVERED' %}
+                                <span class="badge bg-success">{{ shipment.get_status_display }}</span>
+                            {% elif shipment.status == 'IN_TRANSIT' %}
+                                <span class="badge bg-primary">{{ shipment.get_status_display }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ shipment.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ shipment.created_at|date:"Y-m-d" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            You have not booked any shipments yet. <a href="{% url 'create_booking' %}" class="alert-link">Book your first one now!</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
